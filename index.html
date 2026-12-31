@@ -534,8 +534,12 @@ async function dibujar(d, qtxt){
 
   // pie
   const FY = H - 55;
-  c.fillStyle = NE; c.font = "700 30px Barlow"; c.fillText("Fabricante certificado", M, FY - 36);
-  c.font = "500 30px Barlow"; c.fillText(d.sistema || "ORALITE® ECO Traffic Printer", M, FY);
+  // Pie según marca: la certificación ORALITE® ECO Traffic Printer solo aplica a láminas ORALITE.
+  const esOralite = !d.marca || /oralite/i.test(d.marca);
+  const pieTit = esOralite ? "Fabricante certificado" : "Lámina reflectante";
+  const pieTxt = esOralite ? (d.sistema || "ORALITE® ECO Traffic Printer") : (d.lamina || d.marca);
+  c.fillStyle = NE; c.font = "700 30px Barlow"; c.fillText(pieTit, M, FY - 36);
+  fitFont(c, pieTxt, W/2 + 40 - M, 30, 500, "Barlow"); c.fillText(pieTxt, M, FY);
   c.textAlign = "right"; c.font = "700 30px Barlow"; c.fillText("www.svialspa.com", W-M, FY - 36);
   c.font = "500 30px Barlow"; c.fillText("Antofagasta, Chile", W-M, FY); c.textAlign="left";
 
